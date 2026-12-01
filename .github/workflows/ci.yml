@@ -1,0 +1,24 @@
+name: Gate 1 CI
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [gate-1/foundation]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --no-frozen-lockfile
+      - name: Build, typecheck, test and validate manifests
+        run: pnpm check
