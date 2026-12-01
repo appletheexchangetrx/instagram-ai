@@ -18,8 +18,21 @@
     "permissions": { "type": "array", "uniqueItems": true, "items": { "enum": ["read:brand-assets", "read:product-data", "create:content", "create:media", "review:content", "read:analytics", "publish:instagram"] }, "default": [] },
     "enabled": { "type": "boolean", "default": true }
   },
-  "allOf": [{
-    "if": { "properties": { "type": { "const": "agent" } }, "required": ["type"] },
-    "then": { "properties": { "permissions": { "not": { "contains": { "const": "publish:instagram" } } } }
-  }]
+  "allOf": [
+    {
+      "if": {
+        "properties": { "type": { "const": "agent" } },
+        "required": ["type"]
+      },
+      "then": {
+        "properties": {
+          "permissions": {
+            "not": {
+              "contains": { "const": "publish:instagram" }
+            }
+          }
+        }
+      }
+    }
+  ]
 }
