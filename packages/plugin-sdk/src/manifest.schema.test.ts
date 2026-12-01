@@ -1,0 +1,9 @@
+import { describe, expect, it } from "vitest";
+import { validatePluginManifest } from "./manifest.schema.js";
+const valid = { manifestVersion: "1.0", id: "copywriter", name: "AI Copywriter", version: "1.0.0", type: "agent", description: "Creates premium social media copy.", capabilities: ["caption-writing"], dependencies: [], permissions: ["create:content"], enabled: true };
+describe("PluginManifestSchema", () => {
+  it("accepts a valid manifest", () => { expect(validatePluginManifest(valid).success).toBe(true); });
+  it("rejects non-kebab-case identifiers", () => { expect(validatePluginManifest({ ...valid, id: "Bad Plugin" }).success).toBe(false); });
+  it("rejects self-dependencies", () => { expect(validatePluginManifest({ ...valid, dependencies: ["copywriter"] }).success).toBe(false); });
+  it("rejects unknown manifest properties", () => { expect(validatePluginManifest({ ...valid, unexpected: true }).success).toBe(false); });
+});
