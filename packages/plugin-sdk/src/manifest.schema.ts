@@ -4,7 +4,7 @@ export const PluginManifestSchema = z.object({
   manifestVersion: z.literal("1.0"),
   id: z.string().regex(kebabCaseId, "id must be kebab-case"),
   name: z.string().min(3).max(100),
-  version: z.string().regex(/^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$/),
+  version: z.string().regex(/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?$/),
   type: z.enum(["agent", "system", "integration"]),
   description: z.string().min(10).max(500),
   entrypoint: z.string().min(1).default("./src/index.js"),
